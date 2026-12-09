@@ -9,10 +9,12 @@ import { algoliaDefaultFormatter, FormatResult, meilisearchDefaultFormatter, tri
 export function SearchDocumentation(props: { id: DocID; quickSearch?: string }) {
   const currentDocs = data[props.id];
   const tags = useMemo(() => Object.keys(currentDocs), [currentDocs]);
+  const defaultTag = tags[0] as Tags;
   const [searchText, setSearchText] = useState(props.quickSearch || "");
-  const [searchTag, setSearchTag] = useState<Tags>(tags[0] as Tags);
+  const [searchTag, setSearchTag] = useState<Tags>(defaultTag);
   const [currentIdx, setCurrentIdx] = useState<string | null>(null);
-  const currentAPI = currentDocs[searchTag]!;
+  // Raycast can restore a dropdown value that this documentation does not have.
+  const currentAPI = (currentDocs[searchTag] ?? currentDocs[defaultTag])!;
 
   let isLoading = false;
   let searchResults: FormatResult = [];
